@@ -40,8 +40,8 @@
               ./opencode.nix  # OpenCode AI assistant configuration
               {
                 # Personal data
-                home.username = "YourUser";  # Replace with your username
-                home.homeDirectory = "/Users/YourUser/";  # Replace with your home directory
+                home.username = "admin";  # Replace with your username
+                home.homeDirectory = "/Users/admin/";  # Replace with your home directory
                 home.stateVersion = "24.11";  # State version
 
                 home.packages = with pkgs; [

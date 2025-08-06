@@ -29,6 +29,8 @@
 
       eval ($BREW_BIN shellenv)
 
+      alias tmux="tmux -f $HOME/.config/tmux/tmux.conf"
+
       if not set -q TMUX; and not set -q ZED_TERMINAL
           tmux
       end

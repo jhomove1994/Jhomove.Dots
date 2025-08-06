@@ -2,11 +2,20 @@
 
 {
   # Instalar TPM (Tmux Plugin Manager)
-  home.activation.installTpm = ''
-    if [ ! -d ~/.tmux/plugins/tpm ]; then
-      ${pkgs.git}/bin/git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-    fi
-  '';
+
+home.activation.installTpm = ''
+  if [ ! -d ~/.tmux ]; then
+    mkdir -p ~/.tmux/plugins
+  fi
+
+  if [ ! -d ~/.tmux/plugins/tpm ]; then
+    ${pkgs.git}/bin/git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+  fi
+
+  if [ -x ~/.tmux/plugins/tpm/bin/install_plugins ]; then
+    ~/.tmux/plugins/tpm/bin/install_plugins
+  fi
+'';
 
   home.file = {
     ".config/tmux/tmux.conf" = {
@@ -55,8 +64,25 @@ bind C-a send-prefix
 
 unbind %
 unbind '"'
-bind v split-window -h -c "#{pane_current_path}"
-bind d split-window -v -c "#{pane_current_path}"
+bind | split-window -h -c "#{pane_current_path}"
+bind - split-window -v -c "#{pane_current_path}"
+
+# rezising using alt + arrow
+bind -n M-Up resize-pane -U 5
+bind -n M-Down resize-pane -D 5
+bind -n M-Left resize-pane -L 5
+bind -n M-Right resize-pane -R 5
+
+# swith windows alt+number
+bind-key -n M-1 select-window -t 1
+bind-key -n M-2 select-window -t 2
+bind-key -n M-3 select-window -t 3
+bind-key -n M-4 select-window -t 4
+bind-key -n M-5 select-window -t 5
+bind-key -n M-6 select-window -t 6
+bind-key -n M-7 select-window -t 7
+bind-key -n M-8 select-window -t 8
+bind-key -n M-9 select-window -t 9
 
 # Mouse support
 set -g mouse on
